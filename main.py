@@ -21,6 +21,8 @@ def validate(line: str) -> str:
     """Return the line unchanged, or fail loudly if it breaks the gate."""
     if not 1 <= len(line) <= 160:
         raise ValueError(f"entry must be 1-160 characters, got {len(line)}")
+    if "\n" in line:
+        raise ValueError("entry must not contain a newline")
     if line.strip() != line:
         raise ValueError("entry must not start or end with whitespace")
     return line
